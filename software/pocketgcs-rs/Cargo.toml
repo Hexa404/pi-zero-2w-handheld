@@ -2,7 +2,10 @@
 name = "pocket_gcs"
 version = "0.2.0"
 edition = "2021"
-description = "Lightweight Mission Planner-style Ground Control Station for 512x288 Raspberry Pi Zero 2 W handheld"
+description = "Lightweight ArduPilot MAVLink Ground Control Station (Mission Planner-style GCS) in Rust for Raspberry Pi Zero 2 W handhelds"
+license = "MIT"
+repository = "https://github.com/Hexa404/pi-zero-2w-handheld"
+keywords = ["mavlink", "ardupilot", "gcs", "raspberry-pi", "handheld"]
 
 [dependencies]
 fontdue = "0.9"

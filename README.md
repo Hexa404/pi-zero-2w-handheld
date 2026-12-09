@@ -1,17 +1,24 @@
-# Pi Zero 2 W Retro Handheld & PocketGCS
+# PocketGCS & Pi Zero 2 W Handheld — Portable ArduPilot MAVLink Ground Control Station
+
+> **DIY Raspberry Pi Zero 2 W RetroPie pocket console + lightweight Rust MAVLink Ground Control Station (GCS).** Fly, tune ArduPilot parameters, plan polygon survey missions, and monitor telemetry in the field without carrying a laptop.
 
 ## Overview & Purpose
-This repository provides the complete blueprint and software stack for a multi-purpose **Raspberry Pi Zero 2 W pocket handheld console**—combining RetroPie retro gaming hardware integration with **PocketGCS**, a custom Rust MAVLink Ground Control Station (GCS) engineered to fly, monitor, and plan missions for ArduPilot drones directly from a pocket-sized gamepad without needing a bulky laptop in the field.
+This repository provides the complete hardware blueprint, system scripts, and Rust software stack for a dual-purpose **Raspberry Pi Zero 2 W handheld console**—combining RetroPie retro gaming hardware integration with **PocketGCS**, a custom **portable ArduPilot MAVLink Ground Control Station** inspired by Mission Planner. Designed for small `512x288` handheld screens and D-Pad/GPIO controls, it connects over USB/UART telemetry radios (SiK, RFD900) or Wi-Fi UDP/ELRS bridges directly from Linux DispmanX / `/dev/fb0` with zero X11 desktop overhead.
 
 ## Screenshots (PocketGCS)
 
 | VTOL / QuadPlane HUD & Map | Multicopter Adaptive HUD | Polygon Survey Generator |
 | :---: | :---: | :---: |
-| ![VTOL HUD & Map](docs/screenshots/rs_hud_map.png) | ![Copter HUD](docs/screenshots/rs_copter_hud.png) | ![Polygon Survey](docs/screenshots/rs_polygon_survey.png) |
+| ![PocketGCS VTOL QuadPlane MAVLink HUD and offline map](docs/screenshots/rs_hud_map.png) | ![PocketGCS adaptive ArduCopter HUD on Raspberry Pi](docs/screenshots/rs_copter_hud.png) | ![PocketGCS Mission Planner polygon survey auto waypoint generator](docs/screenshots/rs_polygon_survey.png) |
 
 | Mission Waypoint Grid | XML Parameter Editor | Vehicle Actions Overlay |
 | :---: | :---: | :---: |
-| ![Mission Grid](docs/screenshots/rs_mission_grid.png) | ![Parameter Editor](docs/screenshots/rs_params_full.png) | ![Actions Overlay](docs/screenshots/rs_actions.png) |
+| ![PocketGCS mission planner waypoint table with distance and climb angle](docs/screenshots/rs_mission_grid.png) | ![PocketGCS full ArduPilot parameter editor with metadata search](docs/screenshots/rs_params_full.png) | ![PocketGCS arm disarm guided flight mode control overlay](docs/screenshots/rs_actions.png) |
+
+## Supported Hardware & Telemetry Links
+- **Flight Controllers:** ArduPilot firmware (`ArduCopter`, `ArduPlane`, `QuadPlane VTOL`, `Rover`) via MAVLink v1/v2.
+- **Telemetry Links:** USB/UART SiK telemetry radios (`/dev/ttyUSB0`, `/dev/ttyAMA0`) and UDP/TCP telemetry streams (ELRS backpack / Wi-Fi bridge / SITL).
+- **Handheld Platform:** Raspberry Pi Zero 2 W (512 MB RAM), RetroPie Ports launcher, composite TV-out (`512x288`) or HDMI, GPIO button controls, and Bluetooth TWS / PWM speaker audio.
 
 ## Key Advantages
 - **Dual-Purpose Pocket Hardware:** Turns a single Raspberry Pi Zero 2 W handheld into both a retro gaming console and a field-ready UAV telemetry/mission controller (`Ports` integration).
