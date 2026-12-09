@@ -25,9 +25,9 @@ pub fn draw_mission_grid(
     c.fill_rect(0, 24, SCREEN_W, SCREEN_H - 42, COL_BG);
     let (legs, total_m) = compute_leg_stats(plan_wps, home_lat, home_lon, home_alt);
     let v_lbl = vehicle_label(st.vehicle_class);
-    let status_lbl = if st.connected { "FC TERHUBUNG" } else { "DRAFT OFFLINE" };
+    let status_lbl = if st.connected { "FC CONNECTED" } else { "OFFLINE DRAFT" };
     let hdr_txt = format!(
-        "REVIEW MISI | WP:{} | Jarak:{:.0}m | {} | DefAlt:{}m | {}",
+        "MISSION REVIEW | WP:{} | Dist:{:.0}m | {} | DefAlt:{}m | {}",
         plan_wps.len(),
         total_m,
         v_lbl,
@@ -59,7 +59,7 @@ pub fn draw_mission_grid(
         c.draw_text(
             f,
             FontSize::Md,
-            "Misi kosong. Tekan SELECT ke Peta lalu A (+WP)",
+            "Mission empty. Press SELECT for Map then A (+WP)",
             56,
             106,
             COL_MUTED,
@@ -147,9 +147,9 @@ pub fn draw_mission_grid(
             dist_s, az_s, ang_s, home_lat, home_lon
         );
         let l4 = if st.connected {
-            "STATUS: FC TERHUBUNG - Siap Write WPs (START -> Write)"
+            "STATUS: FC CONNECTED - Ready to Write WPs (START -> Write)"
         } else {
-            "STATUS: OFFLINE DRAFT - Review/Simpan OK, sambungkan FC lalu Write"
+            "STATUS: OFFLINE DRAFT - Review/Save OK, connect FC then Write"
         };
         c.draw_text(f, FontSize::Xs, &trunc_chars(&l1, 72), 8, 203, COL_YELLOW_HI);
         c.draw_text(f, FontSize::Xs, &trunc_chars(&l2, 72), 8, 219, COL_CYAN_TEXT);
@@ -217,7 +217,7 @@ pub fn draw_plan_side_panel(
             c.draw_text(
                 f,
                 FontSize::Xs,
-                &format!("Titik:{} -> Est {} WP", poly_pts.len(), est_survey_wps),
+                &format!("Pts:{} -> Est {} WPs", poly_pts.len(), est_survey_wps),
                 352,
                 46,
                 if est_survey_wps > 0 { COL_GREEN } else { COL_POLY },
@@ -246,17 +246,17 @@ pub fn draw_plan_side_panel(
                     if is_s { COL_YELLOW_HI } else { COL_WHITE },
                 );
             }
-            c.draw_text(f, FontSize::Xs, "A:+Titik X:Del B:Grid", 352, 234, COL_GOLD);
-            c.draw_text(f, FontSize::Xs, "START:Menu SEL:Tabel", 352, 249, COL_MUTED);
+            c.draw_text(f, FontSize::Xs, "A:+Point X:Del B:Grid", 352, 234, COL_GOLD);
+            c.draw_text(f, FontSize::Xs, "START:Menu SEL:Table", 352, 249, COL_MUTED);
         }
         PlanSubMode::FenceRally => {
             let mode_s = if fr_kind_rally {
-                format!("Aktif:RALLY ({}/{})", fence_pts.len(), rally_pts.len())
+                format!("Active:RALLY ({}/{})", fence_pts.len(), rally_pts.len())
             } else {
-                format!("Aktif:FENCE ({}/{})", fence_pts.len(), rally_pts.len())
+                format!("Active:FENCE ({}/{})", fence_pts.len(), rally_pts.len())
             };
             c.draw_text(f, FontSize::Xs, &mode_s, 352, 46, if fr_kind_rally { COL_GREEN } else { COL_ORANGE });
-            c.draw_text(f, FontSize::Xs, "L1/R1:Ganti Fence/Rally", 352, 59, COL_MUTED);
+            c.draw_text(f, FontSize::Xs, "L1/R1:Toggle Fence/Rally", 352, 59, COL_MUTED);
             if !fr_kind_rally {
                 let vis = 8usize;
                 let start = if fence_pts.len() <= vis {
@@ -292,8 +292,8 @@ pub fn draw_plan_side_panel(
                     c.draw_text(f, FontSize::Xs, &format!("R{} {:.3},{:.3} {}m", idx + 1, la, lo, alt as i32), 352, y, COL_WHITE);
                 }
             }
-            c.draw_text(f, FontSize::Xs, "A:+Titik X:Del B:WriteFC", 352, 234, COL_GOLD);
-            c.draw_text(f, FontSize::Xs, "START:Menu  SEL:Tabel", 352, 249, COL_MUTED);
+            c.draw_text(f, FontSize::Xs, "A:+Point X:Del B:WriteFC", 352, 234, COL_GOLD);
+            c.draw_text(f, FontSize::Xs, "START:Menu SEL:Table", 352, 249, COL_MUTED);
         }
         PlanSubMode::Waypoints => {
             let v_lbl = vehicle_label(st.vehicle_class);

@@ -49,12 +49,12 @@ pub fn draw_params_screen(
 
     c.fill_rect(0, 42, SCREEN_W, 15, Rgb(30, 41, 59));
     c.draw_text(f, FontSize::Xs, "PARAMETER", 8, 44, COL_MUTED);
-    c.draw_text(f, FontSize::Xs, "NILAI", 176, 44, COL_MUTED);
-    c.draw_text(f, FontSize::Xs, "SATUAN / KET", 268, 44, COL_MUTED);
+    c.draw_text(f, FontSize::Xs, "VALUE", 176, 44, COL_MUTED);
+    c.draw_text(f, FontSize::Xs, "UNIT / INFO", 268, 44, COL_MUTED);
 
     let vis = 8usize;
     if filtered_keys.is_empty() {
-        c.draw_text(f, FontSize::Sm, "Tidak ada parameter cocok (X:Reset cari)", 42, 108, COL_MUTED);
+        c.draw_text(f, FontSize::Sm, "No matching parameters (X:Reset search)", 42, 108, COL_MUTED);
     } else {
         let start = if filtered_keys.len() <= vis {
             0
@@ -106,7 +106,7 @@ pub fn draw_params_screen(
             let act_tag = if !m.bitmask.is_empty() {
                 "[A:Checklist]"
             } else if !m.values.is_empty() {
-                "[A:Opsi]"
+                "[A:Options]"
             } else {
                 "[A:Numpad]"
             };
@@ -143,7 +143,7 @@ pub fn draw_params_screen(
                 c.draw_text(f, FontSize::Xs, line, 8, 218 + (li as i32) * 14, COL_TEXT);
             }
         } else {
-            c.draw_text(f, FontSize::Xs, &format!("{} (Metadata offline tidak ditemukan)", pname), 8, 206, COL_MUTED);
+            c.draw_text(f, FontSize::Xs, &format!("{} (Offline metadata not found)", pname), 8, 206, COL_MUTED);
         }
     }
 }
@@ -158,7 +158,7 @@ pub fn draw_enum_picker(
     let (bx, by, bw, bh) = (76, 36, 360, 216);
     c.fill_rect(bx, by, bw, bh, COL_PANEL_DARK);
     c.stroke_rect(bx, by, bw, bh, COL_GOLD, 2);
-    c.draw_text(f, FontSize::Sm, &format!("PILIH OPSI: {}", pname), bx + 12, by + 8, COL_GOLD);
+    c.draw_text(f, FontSize::Sm, &format!("SELECT OPTION: {}", pname), bx + 12, by + 8, COL_GOLD);
 
     let vis = 8usize;
     let start = if options.len() <= vis {
@@ -183,7 +183,7 @@ pub fn draw_enum_picker(
             if is_s { COL_YELLOW_HI } else { COL_WHITE },
         );
     }
-    c.draw_text(f, FontSize::Xs, "U/D:Pilih  A:Simpan ke FC  B:Batal", bx + 12, by + 198, COL_MUTED);
+    c.draw_text(f, FontSize::Xs, "U/D:Pick  A:Save to FC  B:Cancel", bx + 12, by + 198, COL_MUTED);
 }
 
 pub fn draw_bitmask_dialog(
@@ -231,7 +231,7 @@ pub fn draw_bitmask_dialog(
             if is_s { COL_YELLOW_HI } else if on { COL_GREEN } else { COL_TEXT },
         );
     }
-    c.draw_text(f, FontSize::Xs, "A:ToggleBit  Y:KirimFC  X:Numpad  B:Batal", bx + 12, by + 198, COL_MUTED);
+    c.draw_text(f, FontSize::Xs, "A:ToggleBit  Y:SendFC  X:Numpad  B:Cancel", bx + 12, by + 198, COL_MUTED);
 }
 
 pub const SEARCH_KEYS: [[&str; 7]; 5] = [
@@ -246,7 +246,7 @@ pub fn draw_search_kbd(c: &mut Canvas, f: &mut Fonts, buf: &str, sr: usize, sc: 
     let (bx, by, bw, bh) = (76, 36, 360, 214);
     c.fill_rect(bx, by, bw, bh, COL_PANEL_DARK);
     c.stroke_rect(bx, by, bw, bh, COL_GOLD, 2);
-    c.draw_text(f, FontSize::Sm, "CARI PARAMETER (FILTER NAMA)", bx + 12, by + 7, COL_GOLD);
+    c.draw_text(f, FontSize::Sm, "SEARCH PARAMETER (NAME FILTER)", bx + 12, by + 7, COL_GOLD);
 
     c.fill_rect(bx + 12, by + 26, bw - 24, 24, Rgb(10, 15, 28));
     c.stroke_rect(bx + 12, by + 26, bw - 24, 24, COL_DIM, 1);
@@ -271,5 +271,5 @@ pub fn draw_search_kbd(c: &mut Canvas, f: &mut Fonts, buf: &str, sr: usize, sc: 
             c.draw_text(f, FontSize::Sm, k, kx + (cw - tw) / 2, ky + 6, fg);
         }
     }
-    c.draw_text(f, FontSize::Xs, "D-Pad:Pilih  A:Tekan  Y:OK  B:Tutup", bx + 12, by + 198, COL_MUTED);
+    c.draw_text(f, FontSize::Xs, "D-Pad:Pick  A:Press  Y:OK  B:Close", bx + 12, by + 198, COL_MUTED);
 }

@@ -203,7 +203,7 @@ fn run_self_test(out_dir: &Path) -> i32 {
     draw_topbar(&mut c, &mut f, &st, "PLAN", "POLY");
     draw_map(&mut c, &mut f, mrect, &tiles, &cfg.map_source, st.home_lat, st.home_lon + 0.0016, 16, &st, &auto_wps, 1, true, Some((st.home_lat, st.home_lon)), &poly_demo, 1, &st.fence_pts, &st.rally_pts);
     draw_plan_side_panel(&mut c, &mut f, lrect, PlanSubMode::PolySurvey, &st, &cfg, st.home_lat, st.home_lon, &auto_wps, 1, st.home_lat, st.home_lon, 0.0, &poly_demo, 1, auto_wps.len(), &st.fence_pts, &st.rally_pts, false, 0);
-    draw_footer(&mut c, &mut f, "POLY: D-Pad:Peta  A:+Titik  X:Hapus  B:Survey  START:Menu");
+    draw_footer(&mut c, &mut f, "POLY: D-Pad:Map  A:+Point  X:Del  B:Survey  START:Menu");
     c.save_png(&out_dir.join("rs_polygon_survey.png")).unwrap();
 
     // 5. Survey Config Overlay
@@ -214,15 +214,15 @@ fn run_self_test(out_dir: &Path) -> i32 {
     c.clear(COL_BG);
     draw_topbar(&mut c, &mut f, &st, "PLAN", "GRID");
     draw_mission_grid(&mut c, &mut f, &vtol_wps, 2, st.home_lat, st.home_lon, 0.0, &st, &cfg);
-    draw_footer(&mut c, &mut f, "U/D:Pilih  A:EditDetail  L1/R1:Urutan  SEL:Peta  START:Menu");
+    draw_footer(&mut c, &mut f, "U/D:Select  A:EditDetail  L1/R1:Order  SEL:Map  START:Menu");
     c.save_png(&out_dir.join("rs_mission_grid.png")).unwrap();
 
     // 7. WP Edit + Virtual Numpad
     c.clear(COL_BG);
     draw_topbar(&mut c, &mut f, &st, "PLAN", "");
     draw_wp_editor(&mut c, &mut f, &vtol_wps[2], 2, 6, 1, 'V');
-    draw_numpad(&mut c, &mut f, "Ketik Altitude (m)", "125.5", 1, 1, true);
-    draw_footer(&mut c, &mut f, "D-Pad:Pilih  A:Tekan  X:Hapus  Y:OK  B:Batal");
+    draw_numpad(&mut c, &mut f, "Enter Altitude (m)", "125.5", 1, 1, true);
+    draw_footer(&mut c, &mut f, "D-Pad:Pick  A:Press  X:Del  Y:OK  B:Cancel");
     c.save_png(&out_dir.join("rs_numpad.png")).unwrap();
 
     // 8. Full Parameter Editor (Mission Planner XML Metadata)
@@ -231,7 +231,7 @@ fn run_self_test(out_dir: &Path) -> i32 {
     c.clear(COL_BG);
     draw_topbar(&mut c, &mut f, &st, "PARAMS", "");
     draw_params_screen(&mut c, &mut f, &st, &meta_db, &keys, flt_idx, 0, "");
-    draw_footer(&mut c, &mut f, "U/D:Param  L1/R1:Grup  SEL:Cari  A:Edit  B:Tutup  START:Menu");
+    draw_footer(&mut c, &mut f, "U/D:Param  L1/R1:Group  SEL:Search  A:Edit  B:Close  START:Menu");
     c.save_png(&out_dir.join("rs_params_full.png")).unwrap();
 
     // 9. Enum Option Picker on FLTMODE1
@@ -422,53 +422,53 @@ fn main() {
                 if tab == "DATA" {
                     vec![
                         "ACTIONS (Arm/Mode/Guided/Cam)".into(),
-                        "Pindah ke Tab FLIGHT PLAN".into(),
+                        "Switch to FLIGHT PLAN Tab".into(),
                         "Full Parameter Editor (MP)".into(),
-                        "Kustomisasi Kotak QUICK".into(),
-                        format!("Sumber Peta: {}", map_src.to_uppercase()),
-                        "Pre-Cache Peta Offline (Area Ini)".into(),
-                        format!("Suara Peringatan: {}", if cfg.voice_enabled { "ON" } else { "OFF" }),
-                        "Pilih Koneksi (WiFi/BT/Demo)".into(),
-                        "Reset Posisi Peta ke Drone".into(),
-                        "Keluar ke RetroPie".into(),
+                        "Customize QUICK Grid".into(),
+                        format!("Map Source: {}", map_src.to_uppercase()),
+                        "Pre-Cache Offline Map (This Area)".into(),
+                        format!("Voice Alerts: {}", if cfg.voice_enabled { "ON" } else { "OFF" }),
+                        "Select Connection (WiFi/BT/Demo)".into(),
+                        "Center Map on Drone".into(),
+                        "Exit to RetroPie".into(),
                     ]
                 } else {
                     let mut items = match plan_sub {
                         PlanSubMode::PolySurvey => vec![
                             "Generate Auto-WP Survey...".into(),
-                            "Kembali ke Mode WP Biasa".into(),
-                            "Hapus Semua Titik Polygon".into(),
+                            "Return to Waypoint Mode".into(),
+                            "Clear All Polygon Points".into(),
                         ],
                         PlanSubMode::FenceRally => vec![
-                            "Kembali ke Mode WP Biasa".into(),
-                            "Upload Fence & Rally ke FC".into(),
-                            "Bersihkan Fence & Rally".into(),
+                            "Return to Waypoint Mode".into(),
+                            "Upload Fence & Rally to FC".into(),
+                            "Clear Fence & Rally".into(),
                         ],
                         PlanSubMode::Waypoints => vec![
-                            "Mode Polygon & Auto-WP (Survey)".into(),
-                            "Mode GeoFence & Rally Points".into(),
+                            "Polygon & Auto-WP Mode (Survey)".into(),
+                            "GeoFence & Rally Points Mode".into(),
                         ],
                     };
                     items.extend([
                         "Full Parameter Editor (MP)".into(),
                         "ACTIONS (Arm/Mode/Guided/Cam)".into(),
                         "Edit WP Detail (Cmd/Frame/P1-4)".into(),
-                        format!("Tampilan Tabel Review ({})", if plan_view == "grid" { "AKTIF" } else { "BUKA" }),
-                        "Sisipkan Takeoff (Sesuai Wahana)".into(),
-                        "Sisipkan WP di Kursor (Insert)".into(),
-                        "Duplikat WP Terpilih".into(),
-                        "Geser WP Naik (Move Up)".into(),
-                        "Geser WP Turun (Move Down)".into(),
-                        "Read WPs from FC (Tarik Misi)".into(),
-                        "Write WPs to FC (Upload Misi)".into(),
-                        format!("Opsi Plan (DefAlt {}m)", cfg.default_alt as i32),
-                        "File Misi Offline (.waypoints)".into(),
-                        "Hapus Semua WP (Clear Mission)".into(),
-                        "Pre-Cache Peta Offline".into(),
-                        format!("Suara Peringatan: {}", if cfg.voice_enabled { "ON" } else { "OFF" }),
-                        "Pilih Koneksi (WiFi/BT/Demo)".into(),
-                        "Pindah ke Tab FLIGHT DATA".into(),
-                        "Keluar ke RetroPie".into(),
+                        format!("Mission Review Table ({})", if plan_view == "grid" { "ACTIVE" } else { "OPEN" }),
+                        "Insert Takeoff (Vehicle-Adaptive)".into(),
+                        "Insert WP at Cursor".into(),
+                        "Duplicate Selected WP".into(),
+                        "Move WP Up".into(),
+                        "Move WP Down".into(),
+                        "Read WPs from FC".into(),
+                        "Write WPs to FC".into(),
+                        format!("Plan Options (DefAlt {}m)", cfg.default_alt as i32),
+                        "Offline Mission Files (.waypoints)".into(),
+                        "Clear All WPs (Clear Mission)".into(),
+                        "Pre-Cache Offline Map".into(),
+                        format!("Voice Alerts: {}", if cfg.voice_enabled { "ON" } else { "OFF" }),
+                        "Select Connection (WiFi/BT/Demo)".into(),
+                        "Switch to FLIGHT DATA Tab".into(),
+                        "Exit to RetroPie".into(),
                     ]);
                     items
                 }
@@ -478,14 +478,14 @@ fn main() {
                 let dfrm = frame_short_label(cfg.default_frame);
                 let ov = vehicle_label(cfg.offline_vehicle.chars().next().unwrap_or('V'));
                 vec![
-                    format!("Ketik Default Alt ({}m) [Numpad]", dalt),
-                    format!("Default Alt +10m (Saat ini: {}m)", dalt),
-                    format!("Default Alt -10m (Saat ini: {}m)", dalt),
+                    format!("Enter Default Alt ({}m) [Numpad]", dalt),
+                    format!("Default Alt +10m (Current: {}m)", dalt),
+                    format!("Default Alt -10m (Current: {}m)", dalt),
                     format!("Default Frame: {}", dfrm),
-                    "Terapkan Default Alt & Frame ke Semua WP".into(),
-                    format!("Wahana Offline: {}", ov),
-                    "Set Planned Home di Kursor".into(),
-                    "Center Peta ke Planned Home / Drone".into(),
+                    "Apply Default Alt & Frame to All WPs".into(),
+                    format!("Offline Vehicle: {}", ov),
+                    "Set Planned Home at Cursor".into(),
+                    "Center Map to Planned Home / Drone".into(),
                 ]
             }
             MenuKind::Files => {
@@ -500,18 +500,18 @@ fn main() {
                     file_entries.sort();
                 }
                 let mut res = vec![
-                    "Simpan Misi Baru (mission_...waypoints)".into(),
-                    "Simpan ke Draft Utama".into(),
+                    "Save New Mission (mission_...waypoints)".into(),
+                    "Save to Main Draft".into(),
                 ];
                 for fnm in file_entries.iter() {
-                    res.push(format!("Muat: {}", fnm));
+                    res.push(format!("Load: {}", fnm));
                 }
                 res
             }
             MenuKind::Conn => vec![
                 format!("Wi-Fi UDP Listen (:{})", cfg.udp_port),
                 format!("Wi-Fi TCP ({}:{})", cfg.tcp_host, cfg.tcp_port),
-                "Mode DEMO Simulator (Uji Coba)".into(),
+                "DEMO Simulator Mode".into(),
                 "USB Serial (/dev/ttyUSB0 / ACM0)".into(),
                 "BT SPP (/dev/rfcomm0)".into(),
             ],
@@ -527,12 +527,12 @@ fn main() {
                     file_entries.sort();
                 }
                 let mut res = vec![
-                    "Refresh Semua Param dari FC".into(),
-                    "Simpan File .param Baru".into(),
-                    "Kembali ke Tab Sebelumnya".into(),
+                    "Refresh All Params from FC".into(),
+                    "Save New .param File".into(),
+                    "Return to Previous Tab".into(),
                 ];
                 for fnm in file_entries.iter() {
-                    res.push(format!("Muat .param: {}", fnm));
+                    res.push(format!("Load .param: {}", fnm));
                 }
                 res
             }
@@ -1290,11 +1290,11 @@ fn main() {
                             } else if choice.contains("FLIGHT DATA") {
                                 tab = "DATA";
                                 menu_kind = None;
-                            } else if choice.contains("Kustomisasi") {
+                            } else if choice.contains("Customize QUICK") {
                                 fd_idx = 1;
                                 edit_quick = true;
                                 menu_kind = None;
-                            } else if choice.contains("Sumber Peta") {
+                            } else if choice.contains("Map Source") {
                                 map_src = if map_src == "sat" { "osm".into() } else { "sat".into() };
                                 cfg.map_source = map_src.clone();
                                 save_config(&base_cache, &cfg);
@@ -1302,33 +1302,33 @@ fn main() {
                             } else if choice.contains("Pre-Cache") {
                                 let (la, lo) = if tab == "PLAN" { (cursor_lat, cursor_lon) } else { (st.lat, st.lon) };
                                 let cnt = tiles.precache_area(&map_src, la, lo, &[14, 15, 16, 17]);
-                                toast_text = format!("Cache peta selesai (+{} tiles)", cnt);
+                                toast_text = format!("Map cache done (+{} tiles)", cnt);
                                 toast_sev = 6;
                                 toast_until = Instant::now() + Duration::from_secs(4);
                                 menu_kind = None;
-                            } else if choice.contains("Suara Peringatan") {
+                            } else if choice.contains("Voice Alerts") {
                                 cfg.voice_enabled = !cfg.voice_enabled;
                                 audio.enabled = cfg.voice_enabled;
                                 save_config(&base_cache, &cfg);
                                 menu_kind = None;
-                            } else if choice.contains("Pilih Koneksi") {
+                            } else if choice.contains("Select Connection") {
                                 let new_mk = MenuKind::Conn;
                                 menu_kind = Some(new_mk);
                                 menu_sel = 0;
                                 menu_items = build_menu(new_mk, tab, plan_view, plan_sub, &cfg, &map_src, &missions_dir, &params_dir, &mut file_entries);
-                            } else if choice.contains("Reset Posisi") {
+                            } else if choice.contains("Center Map on Drone") {
                                 cursor_lat = st.lat;
                                 cursor_lon = st.lon;
                                 menu_kind = None;
-                            } else if choice.contains("Mode Polygon") {
+                            } else if choice.contains("Polygon & Auto-WP") {
                                 plan_sub = PlanSubMode::PolySurvey;
                                 plan_view = "map";
                                 menu_kind = None;
-                            } else if choice.contains("Mode GeoFence") {
+                            } else if choice.contains("GeoFence & Rally") {
                                 plan_sub = PlanSubMode::FenceRally;
                                 plan_view = "map";
                                 menu_kind = None;
-                            } else if choice.contains("Kembali ke Mode WP") {
+                            } else if choice.contains("Return to Waypoint") {
                                 plan_sub = PlanSubMode::Waypoints;
                                 menu_kind = None;
                             } else if choice.contains("Generate Auto-WP Survey") {
@@ -1337,11 +1337,11 @@ fn main() {
                                     survey_row = 0;
                                     overlay = OverlayMode::Survey;
                                 } else {
-                                    toast_text = "Butuh min 3 titik polygon (tekan A)".into();
+                                    toast_text = "Need at least 3 polygon points (press A)".into();
                                     toast_sev = 4;
                                     toast_until = Instant::now() + Duration::from_secs(3);
                                 }
-                            } else if choice.contains("Hapus Semua Titik Polygon") {
+                            } else if choice.contains("Clear All Polygon") {
                                 poly_pts.clear();
                                 poly_sel = 0;
                                 menu_kind = None;
@@ -1349,7 +1349,7 @@ fn main() {
                                 worker.send(WorkerCmd::WriteFence { pts: fence_pts.clone() });
                                 worker.send(WorkerCmd::WriteRally { pts: rally_pts.clone() });
                                 menu_kind = None;
-                            } else if choice.contains("Bersihkan Fence") {
+                            } else if choice.contains("Clear Fence") {
                                 fence_pts.clear();
                                 rally_pts.clear();
                                 fr_sel = 0;
@@ -1360,10 +1360,10 @@ fn main() {
                                     ed_row = 0;
                                     overlay = OverlayMode::WpEdit;
                                 }
-                            } else if choice.contains("Tabel Review") {
+                            } else if choice.contains("Review Table") {
                                 plan_view = if plan_view == "grid" { "map" } else { "grid" };
                                 menu_kind = None;
-                            } else if choice.contains("Sisipkan Takeoff") {
+                            } else if choice.contains("Insert Takeoff") {
                                 let (tcmd, talt, tp) = match st.vehicle_class {
                                     'V' => (84u16, 30.0_f64, [0.0, 0.0, 0.0, 0.0]),
                                     'C' => (22u16, 15.0_f64, [0.0, 0.0, 0.0, 0.0]),
@@ -1374,23 +1374,23 @@ fn main() {
                                 plan_wps.insert(sel_wp.min(plan_wps.len()), w);
                                 save_draft(&plan_wps, plan_home_lat, plan_home_lon, plan_home_alt);
                                 menu_kind = None;
-                            } else if choice.contains("Sisipkan WP") {
+                            } else if choice.contains("Insert WP at Cursor") {
                                 let w = Waypoint::new(cursor_lat, cursor_lon, cfg.default_alt, 16, cfg.default_frame, None);
                                 plan_wps.insert(sel_wp.min(plan_wps.len()), w);
                                 save_draft(&plan_wps, plan_home_lat, plan_home_lon, plan_home_alt);
                                 menu_kind = None;
-                            } else if choice.contains("Duplikat WP") && !plan_wps.is_empty() {
+                            } else if choice.contains("Duplicate Selected") && !plan_wps.is_empty() {
                                 let dup = plan_wps[sel_wp].clone();
                                 plan_wps.insert(sel_wp + 1, dup);
                                 sel_wp += 1;
                                 save_draft(&plan_wps, plan_home_lat, plan_home_lon, plan_home_alt);
                                 menu_kind = None;
-                            } else if choice.contains("Geser WP Naik") && sel_wp > 0 {
+                            } else if choice.contains("Move WP Up") && sel_wp > 0 {
                                 plan_wps.swap(sel_wp - 1, sel_wp);
                                 sel_wp -= 1;
                                 save_draft(&plan_wps, plan_home_lat, plan_home_lon, plan_home_alt);
                                 menu_kind = None;
-                            } else if choice.contains("Geser WP Turun") && sel_wp + 1 < plan_wps.len() {
+                            } else if choice.contains("Move WP Down") && sel_wp + 1 < plan_wps.len() {
                                 plan_wps.swap(sel_wp, sel_wp + 1);
                                 sel_wp += 1;
                                 save_draft(&plan_wps, plan_home_lat, plan_home_lon, plan_home_alt);
@@ -1403,7 +1403,7 @@ fn main() {
                                 menu_kind = None;
                             } else if choice.contains("Write WPs") {
                                 if plan_wps.is_empty() {
-                                    toast_text = "Misi kosong! Tambah WP atau pakai Clear".into();
+                                    toast_text = "Mission empty! Add WP or use Clear".into();
                                     toast_sev = 4;
                                     toast_until = Instant::now() + Duration::from_secs(3);
                                 } else {
@@ -1413,29 +1413,29 @@ fn main() {
                                     });
                                 }
                                 menu_kind = None;
-                            } else if choice.contains("Opsi Plan") {
+                            } else if choice.contains("Plan Options") {
                                 let new_mk = MenuKind::PlanOpts;
                                 menu_kind = Some(new_mk);
                                 menu_sel = 0;
                                 menu_items = build_menu(new_mk, tab, plan_view, plan_sub, &cfg, &map_src, &missions_dir, &params_dir, &mut file_entries);
-                            } else if choice.contains("File Misi") {
+                            } else if choice.contains("Offline Mission Files") {
                                 let new_mk = MenuKind::Files;
                                 menu_kind = Some(new_mk);
                                 menu_sel = 0;
                                 menu_items = build_menu(new_mk, tab, plan_view, plan_sub, &cfg, &map_src, &missions_dir, &params_dir, &mut file_entries);
-                            } else if choice.contains("Hapus Semua WP") {
+                            } else if choice.contains("Clear All WPs") {
                                 plan_wps.clear();
                                 sel_wp = 0;
                                 save_draft(&plan_wps, plan_home_lat, plan_home_lon, plan_home_alt);
                                 menu_kind = None;
-                            } else if choice.contains("Keluar") {
+                            } else if choice.contains("Exit to RetroPie") {
                                 break 'main_loop;
                             }
                         }
                         MenuKind::PlanOpts => {
-                            if choice.contains("Ketik Default Alt") {
+                            if choice.contains("Enter Default Alt") {
                                 open_numpad_fn(
-                                    "Ketik Default Alt (m)",
+                                    "Enter Default Alt (m)",
                                     cfg.default_alt,
                                     2,
                                     false,
@@ -1459,7 +1459,7 @@ fn main() {
                                 cfg.default_frame = fids[(cur + 1) % fids.len()];
                                 save_config(&base_cache, &cfg);
                                 menu_items = build_menu(mk, tab, plan_view, plan_sub, &cfg, &map_src, &missions_dir, &params_dir, &mut file_entries);
-                            } else if choice.contains("Terapkan Default") {
+                            } else if choice.contains("Apply Default") {
                                 for w in &mut plan_wps {
                                     if cmd_meta(w.cmd).has_pos {
                                         w.alt = cfg.default_alt;
@@ -1468,7 +1468,7 @@ fn main() {
                                 }
                                 save_draft(&plan_wps, plan_home_lat, plan_home_lon, plan_home_alt);
                                 menu_kind = None;
-                            } else if choice.contains("Wahana Offline") {
+                            } else if choice.contains("Offline Vehicle") {
                                 let vo = ["V", "C", "P", "R"];
                                 let cur = vo.iter().position(|&v| v == cfg.offline_vehicle).unwrap_or(0);
                                 let nxt = vo[(cur + 1) % vo.len()];
@@ -1489,7 +1489,7 @@ fn main() {
                                 plan_home_lon = cursor_lon;
                                 save_draft(&plan_wps, plan_home_lat, plan_home_lon, plan_home_alt);
                                 menu_kind = None;
-                            } else if choice.contains("Center Peta") {
+                            } else if choice.contains("Center Map") {
                                 if st.connected || st.has_gps {
                                     cursor_lat = st.lat;
                                     cursor_lon = st.lon;
@@ -1505,7 +1505,7 @@ fn main() {
                                 let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
                                 let p = missions_dir.join(format!("mission_{}.waypoints", secs));
                                 let _ = save_waypoints_file(&p, &plan_wps, plan_home_lat, plan_home_lon, plan_home_alt);
-                                toast_text = "Misi baru disimpan!".into();
+                                toast_text = "New mission saved!".into();
                                 toast_sev = 6;
                                 toast_until = Instant::now() + Duration::from_secs(3);
                             } else if menu_sel == 1 {
@@ -1548,7 +1548,7 @@ fn main() {
                                 let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
                                 let map_save: BTreeMap<String, f32> = st.params.iter().map(|(k, v)| (k.clone(), v.value)).collect();
                                 let _ = save_params_file(&params_dir.join(format!("backup_{}.param", secs)), &map_save);
-                                toast_text = format!("Param disimpan ({} entries)", map_save.len());
+                                toast_text = format!("Params saved ({} entries)", map_save.len());
                                 toast_sev = 6;
                                 toast_until = Instant::now() + Duration::from_secs(3);
                                 menu_kind = None;
@@ -1562,7 +1562,7 @@ fn main() {
                                         let pt = st.params.get(&k).map(|p| p.param_type).unwrap_or(9);
                                         worker.send(WorkerCmd::SetParam { name: k, value: v, param_type: pt });
                                     }
-                                    toast_text = format!("Dimuat & dikirim: {} params", n);
+                                    toast_text = format!("Loaded & sent: {} params", n);
                                     toast_sev = 6;
                                     toast_until = Instant::now() + Duration::from_secs(4);
                                 }
@@ -1908,20 +1908,20 @@ fn main() {
                 }
             }
             hint = if edit_quick {
-                "EDIT QUICK: L/R=Slot  U/D=GantiData  A/SEL=Simpan"
+                "EDIT QUICK: L/R=Slot  U/D=Field  A/SEL=Save"
             } else {
                 "L1/R1:View  L2/R2:Zoom  A:Actions  Y:Tab  SEL:Quick  START:Menu"
             };
         } else if tab == "PARAMS" {
             draw_params_screen(&mut canvas, &mut fonts, &st, &meta_db, &filtered_params, param_sel, param_group_idx, &param_search);
             hint = if param_search.is_empty() {
-                "U/D:Param  L1/R1:Grup  SEL:Cari  A:Edit  X:Numpad  Y:Tab  START:Menu"
+                "U/D:Param  L1/R1:Group  SEL:Search  A:Edit  X:Numpad  Y:Tab  START:Menu"
             } else {
-                "U/D:Param  L1/R1:Grup  SEL:Cari  X:ResetCari  A:Edit  Y:Tab  START:Menu"
+                "U/D:Param  L1/R1:Group  SEL:Search  X:Clear  A:Edit  Y:Tab  START:Menu"
             };
         } else if plan_view == "grid" {
             draw_mission_grid(&mut canvas, &mut fonts, &plan_wps, sel_wp, plan_home_lat, plan_home_lon, plan_home_alt, &st, &cfg);
-            hint = "U/D:Pilih  A:EditDetail  L1/R1:Urutan  SEL:Peta  Y:Tab  START:Menu";
+            hint = "U/D:Select  A:EditDetail  L1/R1:Order  SEL:Map  Y:Tab  START:Menu";
         } else {
             let mrect = Rect::new(0, 24, 344, SCREEN_H - 42);
             let lrect = Rect::new(344, 24, SCREEN_W - 344, SCREEN_H - 42);
@@ -1973,9 +1973,9 @@ fn main() {
                 fr_sel,
             );
             hint = match plan_sub {
-                PlanSubMode::PolySurvey => "POLY: D-Pad:Peta A:+Titik X:Hapus L1/R1:Pilih B:Survey START:Menu",
-                PlanSubMode::FenceRally => "FENCE/RALLY: D-Pad:Peta A:+Titik X:Hapus L1/R1:Ganti B:Upload START:Menu",
-                PlanSubMode::Waypoints => "D-Pad:Peta  A:+WP  B:Detail  SEL:Tabel  X:Del  START:Menu",
+                PlanSubMode::PolySurvey => "POLY: D-Pad:Map A:+Point X:Del L1/R1:Pick B:Survey START:Menu",
+                PlanSubMode::FenceRally => "FENCE/RALLY: D-Pad:Map A:+Point X:Del L1/R1:Toggle B:Upload START:Menu",
+                PlanSubMode::Waypoints => "D-Pad:Map  A:+WP  B:Detail  SEL:Table  X:Del  START:Menu",
             };
         }
 
@@ -1983,22 +1983,22 @@ fn main() {
         match overlay {
             OverlayMode::WpEdit if !plan_wps.is_empty() => {
                 draw_wp_editor(&mut canvas, &mut fonts, &plan_wps[sel_wp], sel_wp, ed_row, ed_step_idx, st.vehicle_class);
-                hint = "U/D:Baris  L/R:Ubah  A:Cmd/Ketik  L1/R1:Step  X:Nol  B:Tutup";
+                hint = "U/D:Row  L/R:Adjust  A:Cmd/Numpad  L1/R1:Step  X:Zero  B:Close";
             }
             OverlayMode::CmdPick if !plan_wps.is_empty() => {
                 let fmode = PICKER_FILTERS[pick_filter_idx];
                 let cmds = filtered_commands(fmode, st.vehicle_class);
                 draw_cmd_picker(&mut canvas, &mut fonts, &cmds, pick_sel, fmode, st.vehicle_class, pick_custom_id);
-                hint = "U/D:Cmd  L1/R1:FilterWahana  Y:KetikID  A:Pakai  B:Batal";
+                hint = "U/D:Cmd  L1/R1:FilterClass  Y:CustomID  A:Apply  B:Cancel";
             }
             OverlayMode::Survey => {
                 let est = generate_polygon_survey(&poly_pts, &survey_cfg, cfg.default_frame).len();
                 draw_survey_dialog(&mut canvas, &mut fonts, &survey_cfg, poly_pts.len(), survey_row, est);
-                hint = "U/D:Baris  L/R:Ubah  A:Numpad/Generate  B:Tutup";
+                hint = "U/D:Row  L/R:Adjust  A:Numpad/Generate  B:Close";
             }
             OverlayMode::Actions => {
                 draw_actions_dialog(&mut canvas, &mut fonts, &st, action_row, action_mode_idx, action_guided_alt, action_jump_wp, action_confirm_arm);
-                hint = "U/D:Pilih  L/R:Nilai  X:Numpad  A:Eksekusi  B:Tutup";
+                hint = "U/D:Select  L/R:Value  X:Numpad  A:Execute  B:Close";
             }
             OverlayMode::Numpad => {
                 match numpad.ret_overlay {

@@ -301,7 +301,7 @@ pub fn draw_numpad(
     c.draw_text(
         f,
         FontSize::Xs,
-        "D-Pad:Pilih  A:Tekan  X:Hapus  Y:OK  B:Batal",
+        "D-Pad:Pick  A:Press  X:Del  Y:OK  B:Cancel",
         bx + 12,
         by + 209,
         COL_MUTED,
@@ -322,16 +322,16 @@ pub fn draw_survey_dialog(
     c.draw_text(
         f,
         FontSize::Sm,
-        &format!("AUTO-WP SURVEY GRID (POLYGON: {} TITIK)", poly_count),
+        &format!("AUTO-WP SURVEY GRID (POLYGON: {} PTS)", poly_count),
         bx + 12,
         by + 8,
         COL_GOLD,
     );
 
     let mode_lbl = if scfg.replace {
-        "Ganti Semua WP Misi"
+        "Replace All Mission WPs"
     } else {
-        "Tambah ke Akhir Misi"
+        "Append to Mission End"
     };
     let cam_lbl = if scfg.cam_trigg > 0.0 {
         format!("{} m (DO_206)", format_edit_num(scfg.cam_trigg, 1))
@@ -340,12 +340,12 @@ pub fn draw_survey_dialog(
     };
     let rows = [
         ("Altitude (m)", format!("{} m", format_edit_num(scfg.alt, 1))),
-        ("Jarak Jalur (m)", format!("{} m", format_edit_num(scfg.spacing, 1))),
-        ("Sudut Grid (deg)", format!("{} deg", format_edit_num(scfg.angle, 1))),
+        ("Lane Spacing (m)", format!("{} m", format_edit_num(scfg.spacing, 1))),
+        ("Grid Angle (deg)", format!("{} deg", format_edit_num(scfg.angle, 1))),
         ("Overshoot (m)", format!("{} m", format_edit_num(scfg.overshoot, 1))),
         ("Cam Trigger (m)", cam_lbl),
-        ("Mode Hasil WP", mode_lbl.into()),
-        ("[>> GENERATE AUTO-WP <<]", format!("Buat {} WP sekarang", est_wps)),
+        ("WP Output Mode", mode_lbl.into()),
+        ("[>> GENERATE AUTO-WP <<]", format!("Generate {} WPs now", est_wps)),
     ];
 
     for (i, (lbl, val)) in rows.iter().enumerate() {
@@ -376,9 +376,9 @@ pub fn draw_survey_dialog(
     }
 
     let est_txt = if scfg.cam_trigg > 0.0 && est_wps > 0 {
-        format!("Estimasi hasil: {} WP (Nav + CamTrigg)", est_wps)
+        format!("Estimated output: {} WPs (Nav + CamTrigg)", est_wps)
     } else {
-        format!("Estimasi hasil: {} WP Survey", est_wps)
+        format!("Estimated output: {} Survey WPs", est_wps)
     };
     c.draw_text(
         f,
@@ -392,7 +392,7 @@ pub fn draw_survey_dialog(
     c.draw_text(
         f,
         FontSize::Xs,
-        "U/D:Baris  L/R:Ubah  A:Numpad/Eksekusi  B:Tutup",
+        "U/D:Row  L/R:Adjust  A:Numpad/Run  B:Close",
         bx + 12,
         by + 209,
         COL_MUTED,
@@ -424,7 +424,7 @@ pub fn draw_actions_dialog(
     c.draw_text(
         f,
         FontSize::Sm,
-        &format!("ACTIONS & KENDALI [{}]", vehicle_label(st.vehicle_class)),
+        &format!("ACTIONS & CONTROL [{}]", vehicle_label(st.vehicle_class)),
         bx + 12,
         by + 8,
         COL_GOLD,
@@ -432,19 +432,19 @@ pub fn draw_actions_dialog(
 
     let modes = action_modes_for(st.vehicle_class);
     let arm_lbl = if confirm_arm {
-        if st.armed { "TEKAN A LAGI -> DISARM!" } else { "TEKAN A LAGI -> ARM MOTOR!" }
+        if st.armed { "PRESS A AGAIN -> DISARM!" } else { "PRESS A AGAIN -> ARM MOTORS!" }
     } else if st.armed {
-        "DISARM (Nonaktif Motor)"
+        "DISARM (Stop Motors)"
     } else {
-        "ARM (Aktifkan Motor)"
+        "ARM (Enable Motors)"
     };
     let rows = [
         ("Arm / Disarm", arm_lbl.to_string()),
-        ("Set Flight Mode", format!("< {} > (A:Kirim)", modes[mode_idx % modes.len()])),
-        ("Fly To Kursor (GUIDED)", format!("Alt: {}m (A:Go X:Ketik)", guided_alt as i32)),
-        ("Set Current WP (Jump)", format!("WP #{} (L/R/X:Ubah A:Go)", jump_wp)),
-        ("Trigger Camera (DO_203)", "Kirim Capture 1 Frame".into()),
-        ("Force Pre-Arm Refresh", "Minta ulang STATUS & HOME".into()),
+        ("Set Flight Mode", format!("< {} > (A:Send)", modes[mode_idx % modes.len()])),
+        ("Fly To Cursor (GUIDED)", format!("Alt: {}m (A:Go X:Edit)", guided_alt as i32)),
+        ("Set Current WP (Jump)", format!("WP #{} (L/R/X:Edit A:Go)", jump_wp)),
+        ("Trigger Camera (DO_203)", "Send 1-Frame Capture".into()),
+        ("Force Pre-Arm Refresh", "Re-request STATUS & HOME".into()),
     ];
 
     for (i, (lbl, val)) in rows.iter().enumerate() {
@@ -470,7 +470,7 @@ pub fn draw_actions_dialog(
     c.draw_text(
         f,
         FontSize::Xs,
-        "U/D:Pilih  L/R:UbahNilai  X:Numpad  A:Eksekusi  B:Tutup",
+        "U/D:Select  L/R:Value  X:Numpad  A:Execute  B:Close",
         bx + 12,
         by + 193,
         COL_MUTED,
