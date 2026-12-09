@@ -1,0 +1,88 @@
+# ============================================================
+# GamePi Zero 2 W — Video Komposit 5", PWM Audio (HW-104), & 16 Direct GPIO
+# Basis: RetroPie (Raspberry Pi Zero 2 W / Pi 2 / Pi 3)
+# Desain: Murni Hardware Interrupt, Zero-Overhead, Tanpa ADC
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. Output Video Komposit 5" (AMT630A ZCD-630A-4.3D_V4.0)
+# ------------------------------------------------------------
+# Aktifkan sinyal TV composite output pada test pad TV
+enable_tvout=1
+
+# Format sinyal: 18 = PAL Progressive 288p (meredam pelangi merah/biru komposit)
+sdtv_mode=18
+
+# Aspek rasio: 3 = 16:9 (Widescreen LCD 5")
+sdtv_aspect=3
+
+# Resolusi framebuffer 512x288 (16:9, pas 1:1 vertikal dengan PAL 288p)
+framebuffer_width=512
+framebuffer_height=288
+
+# Kalibrasi overscan agar gambar pas dan bar bawah tidak terpotong bezel
+overscan_scale=1
+overscan_left=0
+overscan_right=-22
+overscan_top=-14
+overscan_bottom=-16
+
+# Matikan deteksi HDMI agar fokus 100% ke jalur komposit
+hdmi_blanking=2
+hdmi_ignore_hotplug=1
+
+# Optimalisasi RAM Linux (~365 MB bebas) sambil menjaga 128 MB GPU cukup untuk GLES/omxplayer
+gpu_mem_256=128
+gpu_mem_512=128
+gpu_mem_1024=256
+
+# ------------------------------------------------------------
+# 2. Antarmuka Audio: PWM Mono Onboard (HW-104 / PAM8403)
+# ------------------------------------------------------------
+# Aktifkan driver audio internal Broadcom (snd_bcm2835)
+dtparam=audio=on
+
+# Remap audio PWM ke GPIO 18 (Pin 12) langsung ke input HW-104
+dtoverlay=audremap,pins_18_19
+audio_pwm_mode=2
+disable_audio_dither=1
+
+# Matikan I2C & SPI untuk menghemat daya baterai
+dtparam=i2c_arm=off
+dtparam=spi=off
+
+# ------------------------------------------------------------
+# 3. 16 Tombol Digital Direct GPIO (Kernel Interrupt gpio-keys, 0% CPU)
+# Mode: Active-Low (Kaki tombol ke GPIO & GND, pull-up internal aktif)
+# ------------------------------------------------------------
+# A. D-Pad (Up, Down, Left, Right)
+dtoverlay=gpio-key,gpio=5,keycode=103,label="UP"
+dtoverlay=gpio-key,gpio=6,keycode=108,label="DOWN"
+dtoverlay=gpio-key,gpio=13,keycode=105,label="LEFT"
+dtoverlay=gpio-key,gpio=12,keycode=106,label="RIGHT"
+
+# B. Action Buttons Depan Kanan (A, B, X, Y)
+dtoverlay=gpio-key,gpio=17,keycode=44,label="BTN_A"
+dtoverlay=gpio-key,gpio=27,keycode=45,label="BTN_B"
+dtoverlay=gpio-key,gpio=22,keycode=30,label="BTN_X"
+dtoverlay=gpio-key,gpio=23,keycode=31,label="BTN_Y"
+
+# C. Shoulder Buttons Bahu Atas (L1, R1 Putih)
+dtoverlay=gpio-key,gpio=24,keycode=16,label="BTN_L1"
+dtoverlay=gpio-key,gpio=25,keycode=17,label="BTN_R1"
+
+# D. Trigger Buttons Bodi Belakang (L2, R2 Switch Gateron Low Profile)
+dtoverlay=gpio-key,gpio=4,keycode=18,label="BTN_L2"
+dtoverlay=gpio-key,gpio=20,keycode=19,label="BTN_R2"
+
+# E. 4 Tombol Kapsul Hitam Depan (Select, Hotkey, Menu, Start)
+dtoverlay=gpio-key,gpio=26,keycode=54,label="SELECT"
+dtoverlay=gpio-key,gpio=7,keycode=56,label="HOTKEY"
+dtoverlay=gpio-key,gpio=8,keycode=1,label="MENU"
+dtoverlay=gpio-key,gpio=16,keycode=28,label="START"
+
+# ------------------------------------------------------------
+# 4. Status Indikator & Manajemen Daya
+# ------------------------------------------------------------
+# Biarkan LED ACT hijau menyala / berkedip sesuai aktivitas disk
+dtparam=act_led_trigger=actpwr

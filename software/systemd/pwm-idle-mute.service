@@ -1,0 +1,12 @@
+[Unit]
+Description=Zero-Overhead GPIO 18 PWM0 Idle Auto-Mute Daemon
+After=sound.target bt-audio-switch.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/pwm_idle_mute
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

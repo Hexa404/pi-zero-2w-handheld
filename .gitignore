@@ -1,0 +1,8 @@
+**/target/
+**/dist/
+**/tools/*.exe
+**/tools/*.pdb
+**/.cargo/config.toml
+*.log
+.DS_Store
+Thumbs.db
