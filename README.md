@@ -1,19 +1,55 @@
 # Pi Zero 2 W Retro Handheld & PocketGCS
 
-Hardware, 3D-printable enclosure, RetroPie integration scripts, and **PocketGCS** (Rust MAVLink Ground Control Station) built for a Raspberry Pi Zero 2 W pocket handheld console.
+Hardware schematics, GPIO configuration, RetroPie helper utilities, and **PocketGCS** (a Rust MAVLink Ground Control Station) built for a Raspberry Pi Zero 2 W pocket handheld console.
 
 ## Repository Structure
 - `docs/` — [Bill of Materials](docs/bill_of_materials.md) and [GPIO Pinout Mapping](docs/pinout_mapping.md).
-- `hardware/` — KiCad schematic, PCB layout, and electronic hardware files.
-- `enclosure/` — Parametric 3D CAD enclosure files.
-- `software/pocketgcs-rs/` — Embedded Rust MAVLink Ground Control Station (`Copters`, `Plane`, `VTOL` adaptive UI, mission polygon auto-waypoint generator, virtual numeric keypad, parameter editor, audio alerts, DispmanX/fbdev output).
-- `software/scripts/`, `software/config/`, `software/systemd/`, `software/ports/` — Handheld GPIO, PWM idle-mute, Bluetooth/speaker audio switcher, and RetroPie port launchers.
+- `hardware/` — [Wiring Diagram](hardware/wiring_diagram.md) and KiCad/electronic design docs.
+- `enclosure/` — Parametric 3D-printable enclosure directory.
+- `software/pocketgcs-rs/` — Embedded Rust MAVLink Ground Control Station (adaptive Copter / Plane / VTOL UI, polygon mission auto-WP planner, virtual numeric keypad, full parameter editor, audio alerts, DispmanX/fbdev output).
+- `software/scripts/`, `software/config/`, `software/systemd/`, `software/ports/`, `software/retropiemenu/` — Handheld GPIO keys, PWM idle-mute daemon, Bluetooth/speaker audio switcher, and RetroPie port launchers.
 
-## Building PocketGCS
+---
+
+## Installation
+
+### 1. Build PocketGCS (Rust)
+**On Raspberry Pi (or cross-compile for `armv7-unknown-linux-gnueabihf`):**
 ```bash
 cd software/pocketgcs-rs
 cargo build --release
 ```
+
+### 2. Deploy PocketGCS to Raspberry Pi
+```bash
+sudo mkdir -p /opt/pocketgcs
+sudo cp target/release/pocket_gcs /opt/pocketgcs/pocket_gcs
+sudo cp -r assets /opt/pocketgcs/
+sudo chmod +x /opt/pocketgcs/pocket_gcs
+```
+
+Install the RetroPie **Ports** launcher so PocketGCS appears under `Ports`:
+```bash
+cp software/ports/PocketGCS.sh ~/RetroPie/roms/ports/
+chmod +x ~/RetroPie/roms/ports/PocketGCS.sh
+```
+
+### 3. Handheld System Scripts & Audio/GPIO Config (Optional Full Handheld Setup)
+1. **Hardware Config (`/boot/config.txt`):** Review `software/config/config.txt` and merge the `gpio-key`, `enable_tvout`, and `audremap,pins_18_19` lines carefully for your wiring.
+2. **PWM Idle Auto-Mute (reduces speaker hiss):**
+   ```bash
+   gcc -O2 software/scripts/pwm_idle_mute.c -o pwm_idle_mute
+   sudo cp pwm_idle_mute /usr/local/bin/
+   sudo cp software/systemd/pwm-idle-mute.service /etc/systemd/system/
+   sudo systemctl enable --now pwm-idle-mute.service
+   ```
+3. **Speaker / Bluetooth TWS Switcher:**
+   ```bash
+   sudo cp software/scripts/bt-audio-switch.sh /usr/local/bin/
+   sudo chmod +x /usr/local/bin/bt-audio-switch.sh
+   ```
+
+---
 
 ## License & Attributions
 - Code & Hardware Docs: [MIT License](LICENSE)
