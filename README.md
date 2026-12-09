@@ -1,6 +1,14 @@
 # Pi Zero 2 W Retro Handheld & PocketGCS
 
-Hardware schematics, GPIO configuration, RetroPie helper utilities, and **PocketGCS** (a Rust MAVLink Ground Control Station) built for a Raspberry Pi Zero 2 W pocket handheld console.
+## Overview & Purpose
+This repository provides the complete blueprint and software stack for a multi-purpose **Raspberry Pi Zero 2 W pocket handheld console**—combining RetroPie retro gaming hardware integration with **PocketGCS**, a custom Rust MAVLink Ground Control Station (GCS) engineered to fly, monitor, and plan missions for ArduPilot drones directly from a pocket-sized gamepad without needing a bulky laptop in the field.
+
+## Key Advantages
+- **Dual-Purpose Pocket Hardware:** Turns a single Raspberry Pi Zero 2 W handheld into both a retro gaming console and a field-ready UAV telemetry/mission controller (`Ports` integration).
+- **Adaptive Multi-Vehicle UAV Support:** Automatically identifies connected **Multicopter**, **Fixed Wing**, **VTOL (QuadPlane)**, or **Rover** flight controllers and adapts HUD telemetry overlays, flight modes, and takeoff presets accordingly.
+- **Full Field Mission & Parameter Control:** Includes an interactive offline-cached satellite/OSM map, polygon survey Auto-Waypoint grid generator, GeoFence & Rally editor, virtual D-Pad numeric keypad for exact altitude/angle/spacing values, and a full XML-backed Mission Planner parameter editor + Mission Planner voice alerts.
+- **Ultra-Lightweight Rust Runtime:** Runs smoothly directly over DispmanX / `/dev/fb0` with zero heavy desktop environment (X11/Wayland) required, preserving battery life and keeping CPU temperature low on 512 MB hardware.
+- **Built-in Handheld Audio & GPIO Polish:** Ships with clean `gpio-key` mappings, PWM audio idle auto-mute daemon (`pwm_idle_mute.c`) to eliminate speaker hiss, and quick Bluetooth TWS / internal speaker switching scripts.
 
 ## Repository Structure
 - `docs/` — [Bill of Materials](docs/bill_of_materials.md) and [GPIO Pinout Mapping](docs/pinout_mapping.md).
