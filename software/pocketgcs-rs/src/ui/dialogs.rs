@@ -141,7 +141,7 @@ pub fn draw_cmd_picker(
     c.draw_text(
         f,
         FontSize::Md,
-        &format!("PILIH MAV_CMD [Wahana: {}]", vehicle_label(vc)),
+        &format!("SELECT MAV_CMD [Vehicle: {}]", vehicle_label(vc)),
         bx + 10,
         by + 6,
         COL_GOLD,

@@ -2018,7 +2018,7 @@ fn main() {
                     _ => {}
                 }
                 draw_numpad(&mut canvas, &mut fonts, &numpad.title, &numpad.buf, numpad.r, numpad.c, numpad.fresh);
-                hint = "D-Pad:Pilih  A:Tekan  X:Hapus  Y:OK  B:Batal";
+                hint = "D-Pad:Select  A:Press  X:Del  Y:OK  B:Cancel";
             }
             OverlayMode::ParamEnum => {
                 if let Some(pname) = filtered_params.get(param_sel) {
@@ -2026,7 +2026,7 @@ fn main() {
                         draw_enum_picker(&mut canvas, &mut fonts, pname, &m.values, enum_sel);
                     }
                 }
-                hint = "U/D:Opsi  A:KirimFC  B:Batal";
+                hint = "U/D:Option  A:SendFC  B:Cancel";
             }
             OverlayMode::ParamBitmask => {
                 if let Some(pname) = filtered_params.get(param_sel) {
@@ -2034,11 +2034,11 @@ fn main() {
                         draw_bitmask_dialog(&mut canvas, &mut fonts, pname, &m.bitmask, bitmask_val, bitmask_sel);
                     }
                 }
-                hint = "A:Toggle  Y:KirimFC  X:Numpad  B:Batal";
+                hint = "A:Toggle  Y:SendFC  X:Numpad  B:Cancel";
             }
             OverlayMode::ParamSearch => {
                 draw_search_kbd(&mut canvas, &mut fonts, &search_buf, search_rc.0, search_rc.1);
-                hint = "D-Pad:Huruf  A:Ketik  Y:TerapkanFilter  B:Tutup";
+                hint = "D-Pad:Char  A:Type  Y:ApplyFilter  B:Close";
             }
             _ => {}
         }
@@ -2050,11 +2050,11 @@ fn main() {
 
         if let Some(mk) = menu_kind {
             let mtitle = match mk {
-                MenuKind::Main => "MENU POCKETGCS",
-                MenuKind::Conn => "PILIH KONEKSI TELEMETRI",
-                MenuKind::PlanOpts => "OPSI FLIGHT PLAN",
-                MenuKind::Files => "FILE MISI (.WAYPOINTS)",
-                MenuKind::ParamMenu => "MENU PARAMETER (.PARAM)",
+                MenuKind::Main => "POCKETGCS MENU",
+                MenuKind::Conn => "SELECT TELEMETRY LINK",
+                MenuKind::PlanOpts => "FLIGHT PLAN OPTIONS",
+                MenuKind::Files => "MISSION FILES (.WAYPOINTS)",
+                MenuKind::ParamMenu => "PARAMETER MENU (.PARAM)",
             };
             draw_menu_overlay(&mut canvas, &mut fonts, mtitle, &menu_items, menu_sel);
         }

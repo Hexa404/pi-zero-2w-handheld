@@ -21,7 +21,7 @@ pub fn draw_params_screen(
     let grp_idx = group_idx % groups.len();
     let srch = if search_str.is_empty() { "*" } else { search_str };
     let hdr = format!(
-        "PARAMS [{}/{}] | Cari:{}",
+        "PARAMS [{}/{}] | Search:{}",
         st.params.len(),
         st.params_total.max(st.params.len() as u16),
         srch

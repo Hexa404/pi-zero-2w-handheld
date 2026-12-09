@@ -522,7 +522,7 @@ impl MavlinkWorker {
             s.params_total = params.len() as u16;
             s.params_seq += 1;
             s.add_message("PreArm: Waiting 3D GPS Fix", 4, Self::now_hms());
-            s.add_message(&format!("Identifikasi: {} ({})", crate::types::vehicle_label(demo_vc), d_vname), 6, Self::now_hms());
+            s.add_message(&format!("Vehicle: {} ({})", crate::types::vehicle_label(demo_vc), d_vname), 6, Self::now_hms());
         }
 
         loop {
@@ -1021,7 +1021,7 @@ impl MavlinkWorker {
                                         if identified && !ident_logged {
                                             ident_logged = true;
                                             s.add_message(
-                                                &format!("Teridentifikasi: {} ({})", crate::types::vehicle_label(vc), vname),
+                                                &format!("Vehicle: {} ({})", crate::types::vehicle_label(vc), vname),
                                                 6,
                                                 Self::now_hms(),
                                             );
@@ -1162,7 +1162,7 @@ impl MavlinkWorker {
                                         if !ident_logged {
                                             ident_logged = true;
                                             s.add_message(
-                                                &format!("Teridentifikasi: {} ({})", crate::types::vehicle_label(vc), vname),
+                                                &format!("Vehicle: {} ({})", crate::types::vehicle_label(vc), vname),
                                                 6,
                                                 Self::now_hms(),
                                             );

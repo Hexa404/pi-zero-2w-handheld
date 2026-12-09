@@ -3,6 +3,16 @@
 ## Overview & Purpose
 This repository provides the complete blueprint and software stack for a multi-purpose **Raspberry Pi Zero 2 W pocket handheld console**—combining RetroPie retro gaming hardware integration with **PocketGCS**, a custom Rust MAVLink Ground Control Station (GCS) engineered to fly, monitor, and plan missions for ArduPilot drones directly from a pocket-sized gamepad without needing a bulky laptop in the field.
 
+## Screenshots (PocketGCS)
+
+| VTOL / QuadPlane HUD & Map | Multicopter Adaptive HUD | Polygon Survey Generator |
+| :---: | :---: | :---: |
+| ![VTOL HUD & Map](docs/screenshots/rs_hud_map.png) | ![Copter HUD](docs/screenshots/rs_copter_hud.png) | ![Polygon Survey](docs/screenshots/rs_polygon_survey.png) |
+
+| Mission Waypoint Grid | XML Parameter Editor | Vehicle Actions Overlay |
+| :---: | :---: | :---: |
+| ![Mission Grid](docs/screenshots/rs_mission_grid.png) | ![Parameter Editor](docs/screenshots/rs_params_full.png) | ![Actions Overlay](docs/screenshots/rs_actions.png) |
+
 ## Key Advantages
 - **Dual-Purpose Pocket Hardware:** Turns a single Raspberry Pi Zero 2 W handheld into both a retro gaming console and a field-ready UAV telemetry/mission controller (`Ports` integration).
 - **Adaptive Multi-Vehicle UAV Support:** Automatically identifies connected **Multicopter**, **Fixed Wing**, **VTOL (QuadPlane)**, or **Rover** flight controllers and adapts HUD telemetry overlays, flight modes, and takeoff presets accordingly.
