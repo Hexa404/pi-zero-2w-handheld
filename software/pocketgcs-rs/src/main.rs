@@ -512,7 +512,8 @@ fn main() {
                 format!("Wi-Fi UDP Listen (:{})", cfg.udp_port),
                 format!("Wi-Fi TCP ({}:{})", cfg.tcp_host, cfg.tcp_port),
                 "DEMO Simulator Mode".into(),
-                "USB Serial (/dev/ttyUSB0 / ACM0)".into(),
+                "USB Telemetry Radio (57600 baud)".into(),
+                "USB Direct FC / RFD900 (115200 baud)".into(),
                 "BT SPP (/dev/rfcomm0)".into(),
             ],
             MenuKind::ParamMenu => {
@@ -1531,7 +1532,14 @@ fn main() {
                                 0 => "udp",
                                 1 => "tcp",
                                 2 => "demo",
-                                3 => "usb",
+                                3 => {
+                                    cfg.bt_baud = 57600;
+                                    "usb"
+                                }
+                                4 => {
+                                    cfg.bt_baud = 115200;
+                                    "usb"
+                                }
                                 _ => "bt",
                             };
                             cfg.conn_mode = new_m.into();

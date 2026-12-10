@@ -191,15 +191,15 @@ struct LinuxSerialConn {
 }
 
 impl LinuxSerialConn {
-    fn open(dev: &str, _baud: u32) -> io::Result<Self> {
+    fn open(dev: &str, baud: u32) -> io::Result<Self> {
+        let rf = File::open(dev)?;
+        let wf = OpenOptions::new().write(true).open(dev)?;
         #[cfg(target_os = "linux")]
         {
             let _ = std::process::Command::new("stty")
-                .args(["-F", dev, &_baud.to_string(), "raw", "clocal", "-echo", "-echoe", "-echok", "min", "0", "time", "1"])
+                .args(["-F", dev, &baud.to_string(), "raw", "clocal", "-echo", "-echoe", "-echok", "min", "0", "time", "1"])
                 .status();
         }
-        let rf = File::open(dev)?;
-        let wf = OpenOptions::new().write(true).open(dev)?;
         Ok(Self {
             reader: Mutex::new(PeekReader::new(rf)),
             writer: Mutex::new(wf),
@@ -686,10 +686,25 @@ impl MavlinkWorker {
                 Some((Box::new(conn), "TCP".into()))
             }
             "usb" => {
-                for cand in [cfg.serial_dev.as_str(), "/dev/ttyUSB0", "/dev/ttyACM0"] {
-                    if std::path::Path::new(cand).exists() {
-                        if let Ok(sc) = LinuxSerialConn::open(cand, cfg.bt_baud.max(57600)) {
-                            return Some((Box::new(sc), "USB".into()));
+                let mut cands: Vec<String> = Vec::new();
+                if let Ok(rd) = std::fs::read_dir("/dev") {
+                    for ent in rd.flatten() {
+                        let nm = ent.file_name().to_string_lossy().into_owned();
+                        if nm.starts_with("ttyUSB") || nm.starts_with("ttyACM") {
+                            cands.push(format!("/dev/{}", nm));
+                        }
+                    }
+                }
+                cands.sort();
+                if !cfg.serial_dev.is_empty() && !cands.contains(&cfg.serial_dev) {
+                    cands.insert(0, cfg.serial_dev.clone());
+                }
+                let baud = cfg.bt_baud.max(57600);
+                for cand in cands {
+                    if std::path::Path::new(&cand).exists() {
+                        if let Ok(sc) = LinuxSerialConn::open(&cand, baud) {
+                            let tag = if baud >= 115200 { "USB 115k" } else { "USB 57k" };
+                            return Some((Box::new(sc), tag.into()));
                         }
                     }
                 }
