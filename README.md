@@ -38,18 +38,26 @@ This repository provides the complete hardware blueprint, system scripts, and Ru
 
 ## Ready-to-Use Install on Raspberry Pi (No Compiling Required)
 
-Most users do **not** need Rust or build tools—install the prebuilt ARMv7 binary and handheld scripts in one command:
+You do **not** need Rust, compilers, or a PC to use PocketGCS on your Raspberry Pi:
 
-```bash
-git clone https://github.com/Hexa404/pi-zero-2w-handheld.git && cd pi-zero-2w-handheld && bash install.sh
-```
-- Direct prebuilt binary download: **[`pocket_gcs` (ARMv7 Raspberry Pi)](https://github.com/Hexa404/pi-zero-2w-handheld/raw/main/bin/pocket_gcs)** (`2.50 MB`).
-- `install.sh` checks [`requirements-os.txt`](requirements-os.txt), **skips packages already installed**, deploys `/opt/pocketgcs/pocket_gcs` + `assets/`, `PocketGCS.sh`, and the D-Pad Bluetooth/Wi-Fi utilities (`Toggle_Bluetooth.sh`, `Toggle_WiFi.sh`, `bt-osk.py`, `bt-audio-switch.sh`).
-- **Full handheld hardware setup (PWM idle-mute daemon + `/boot/config.txt` backup):** `bash install.sh --with-hardware-config`
+- **Method 1 — 1-Command Prebuilt Installer (Recommended):**
+  ```bash
+  git clone https://github.com/Hexa404/pi-zero-2w-handheld.git && cd pi-zero-2w-handheld && bash install.sh
+  ```
+  `install.sh` checks [`requirements-os.txt`](requirements-os.txt), **skips packages you already have**, copies the prebuilt ARMv7 binary (`bin/pocket_gcs`) + `assets/` to `/opt/pocketgcs/`, and installs `PocketGCS.sh` plus the D-Pad Bluetooth/Wi-Fi utilities (`Toggle_Bluetooth.sh`, `Toggle_WiFi.sh`, `bt-osk.py`, `bt-audio-switch.sh`).
+  - **Full handheld hardware setup (PWM idle-mute daemon + `/boot/config.txt` backup):** `bash install.sh --with-hardware-config`
+
+- **Method 2 — Direct Binary Download (Standalone `pocket_gcs` Without `git`):**
+  **[Download `pocket_gcs` (ARMv7 Raspberry Pi)](https://github.com/Hexa404/pi-zero-2w-handheld/raw/main/bin/pocket_gcs)** (`2.50 MB`), or fetch straight to your Pi (remember to also copy `software/pocketgcs-rs/assets/` into `/opt/pocketgcs/assets/` for icons & voice alerts):
+  ```bash
+  sudo mkdir -p /opt/pocketgcs && sudo curl -fSL https://github.com/Hexa404/pi-zero-2w-handheld/raw/main/bin/pocket_gcs -o /opt/pocketgcs/pocket_gcs && sudo chmod +x /opt/pocketgcs/pocket_gcs
+  ```
 
 ---
 
-## Build from Source (For Developers)
+## Learn & Build from Source (For Developers)
+
+> **Raspberry Pi Zero 2 W Build Note:** Compiling Rust directly on a 512 MB Pi Zero 2 W is slow and can hit Out-Of-Memory during `LTO` linking unless swap is enabled with `CARGO_BUILD_JOBS=1`. For active development, **cross-compiling from a PC** (`armv7-unknown-linux-gnueabihf` via `cross` / `zig`) and transferring `pocket_gcs` to `/opt/pocketgcs/` is much faster.
 
 - **One-Command Build + Deploy:** `bash install.sh --build`
 - **Dependencies Only (Rust + OS packages):** `bash install.sh --deps-only`
