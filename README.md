@@ -1,4 +1,4 @@
-ehh# PocketGCS & Pi Zero 2 W Handheld — Portable ArduPilot MAVLink Ground Control Station
+# PocketGCS & Pi Zero 2 W Handheld — Portable ArduPilot MAVLink Ground Control Station
 
 > **DIY Raspberry Pi Zero 2 W RetroPie pocket console + lightweight Rust MAVLink Ground Control Station (GCS).** Fly, tune ArduPilot parameters, plan polygon survey missions, and monitor telemetry in the field without carrying a laptop.
 
@@ -44,7 +44,7 @@ You do **not** need Rust, compilers, or a PC to use PocketGCS on your Raspberry 
   ```bash
   git clone https://github.com/Hexa404/pi-zero-2w-handheld.git && cd pi-zero-2w-handheld && bash install.sh
   ```
-  `install.sh` checks [`requirements-os.txt`](requirements-os.txt), **skips packages you already have**, copies the prebuilt ARMv7 binary (`bin/pocket_gcs`) + `assets/` to `/opt/pocketgcs/`, and installs `PocketGCS.sh` plus the D-Pad Bluetooth/Wi-Fi utilities (`Toggle_Bluetooth.sh`, `Toggle_WiFi.sh`, `bt-osk.py`, `bt-audio-switch.sh`).
+  `install.sh` checks [`system-deps.txt`](system-deps.txt), **skips packages you already have**, copies the prebuilt ARMv7 binary (`bin/pocket_gcs`) + `assets/` to `/opt/pocketgcs/`, and installs `PocketGCS.sh` plus the D-Pad Bluetooth/Wi-Fi utilities (`Toggle_Bluetooth.sh`, `Toggle_WiFi.sh`, `bt-osk.py`, `bt-audio-switch.sh`).
   - **Full handheld hardware setup (PWM idle-mute daemon + `/boot/config.txt` backup):** `bash install.sh --with-hardware-config`
 
 - **Method 2 — Direct Binary Download (Standalone `pocket_gcs` Without `git`):**
