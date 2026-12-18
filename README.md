@@ -36,19 +36,26 @@ This repository provides the complete hardware blueprint, system scripts, and Ru
 
 ---
 
-## Quick Install on Raspberry Pi (1 Command — Safe & Non-Destructive)
+## Ready-to-Use Install on Raspberry Pi (No Compiling Required)
 
-All dependencies are declared in [`software/pocketgcs-rs/Cargo.toml`](software/pocketgcs-rs/Cargo.toml) (Rust crates) and [`requirements-os.txt`](requirements-os.txt) (OS packages; optional [`requirements-legacy-python.txt`](requirements-legacy-python.txt) for legacy Python scripts). The installer **skips already-installed packages and Rust toolchains** without modifying unrelated system packages:
+Most users do **not** need Rust or build tools—install the prebuilt ARMv7 binary and handheld scripts in one command:
 
 ```bash
 git clone https://github.com/Hexa404/pi-zero-2w-handheld.git && cd pi-zero-2w-handheld && bash install.sh
 ```
-- **Dependencies only (before manual build):** `bash install.sh --deps-only`
+- Direct prebuilt binary download: **[`pocket_gcs` (ARMv7 Raspberry Pi)](https://github.com/Hexa404/pi-zero-2w-handheld/raw/main/bin/pocket_gcs)** (`2.50 MB`).
+- `install.sh` checks [`requirements-os.txt`](requirements-os.txt), **skips packages already installed**, deploys `/opt/pocketgcs/pocket_gcs` + `assets/`, `PocketGCS.sh`, and the D-Pad Bluetooth/Wi-Fi utilities (`Toggle_Bluetooth.sh`, `Toggle_WiFi.sh`, `bt-osk.py`, `bt-audio-switch.sh`).
 - **Full handheld hardware setup (PWM idle-mute daemon + `/boot/config.txt` backup):** `bash install.sh --with-hardware-config`
 
 ---
 
-## Manual Installation
+## Build from Source (For Developers)
+
+- **One-Command Build + Deploy:** `bash install.sh --build`
+- **Dependencies Only (Rust + OS packages):** `bash install.sh --deps-only`
+- Optional dependencies for legacy Python scripts live in [`requirements-legacy-python.txt`](requirements-legacy-python.txt).
+
+### Manual Build & Setup
 
 ### 1. Build PocketGCS (Rust)
 **On Raspberry Pi (or cross-compile for `armv7-unknown-linux-gnueabihf`):**
