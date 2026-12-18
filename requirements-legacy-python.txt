@@ -1,0 +1,5 @@
+# Optional dependencies ONLY if running legacy Python scripts in software/scripts/
+# (pocket_gcs.py / yt_handheld.py). The default Rust stack does not require these.
+pygame>=2.0
+pymavlink>=2.4
+yt-dlp
