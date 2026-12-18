@@ -103,6 +103,12 @@ chmod +x ~/RetroPie/roms/ports/PocketGCS.sh
 
 ---
 
+## Personal Configuration & Privacy
+No personal Wi-Fi passwords (`wpa_supplicant.conf`), SSH keys, Bluetooth MAC bindings, or flight telemetry logs are included in this repository. Each user configures their own hardware/network details locally:
+- **Network & Bluetooth:** Connect your own Wi-Fi via RetroPie (`WiFi`) and pair your own Bluetooth audio/telemetry devices via `Toggle_Bluetooth.sh` (saved locally in `/home/pi/.cache/bt_telemetry_mac`).
+- **PocketGCS Settings & Maps:** Stored locally in `/home/pi/.cache/pocketgcs/config.json` (set your own telemetry link/baudrate/UDP host; the default `-7.7956, 110.3695` is only a public city-center map fallback before GPS lock).
+- **Hardware Pins (`software/config/config.txt`):** Review and adjust `gpio-key`, `enable_tvout`, and `audremap` overlays to match your own wiring.
+
 ## License & Attributions
 - Code & Hardware Docs: [MIT License](LICENSE)
 - Voice Alerts (`software/pocketgcs-rs/assets/sounds/`): Upstream audio prompts from [ArduPilot Mission Planner](https://github.com/ArduPilot/MissionPlanner) (GPLv3).
